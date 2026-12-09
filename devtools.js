@@ -1,0 +1,3 @@
+// Adds a new tab called "Page Checker" to DevTools, next to Elements, Console, Network…
+// Arguments: tab title, icon (none), and the HTML page shown inside the tab.
+chrome.devtools.panels.create("Page Checker", "", "panel.html");

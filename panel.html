@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- What you see inside the "Page Checker" tab. panel.js fills in the empty lists. -->
+<html>
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="panel.css">
+  </head>
+  <body>
+    <header>
+      <h1>Page Checker</h1>
+      <button id="check">Check this page</button>
+    </header>
+
+    <p id="summary">Click the button to scan the page you're inspecting.</p>
+
+    <section>
+      <h2>Headings <span class="count" id="headings-count"></span></h2>
+      <ul id="headings"></ul>
+    </section>
+
+    <section>
+      <h2>Images missing alt text <span class="count" id="images-count"></span></h2>
+      <ul id="images"></ul>
+    </section>
+
+    <section>
+      <h2>Links <span class="count" id="links-count"></span></h2>
+      <ul id="links"></ul>
+    </section>
+
+    <script src="panel.js"></script>
+  </body>
+</html>
