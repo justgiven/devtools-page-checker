@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "Page Checker",
+  "version": "1.0.0",
+  "description": "Adds a Page Checker tab to Chrome DevTools listing the page's headings, links and images missing alt text.",
+  "devtools_page": "devtools.html"
+}

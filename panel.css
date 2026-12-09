@@ -1,0 +1,56 @@
+/* Keep it close to DevTools' own look; follows light/dark mode automatically. */
+:root {
+  color-scheme: light dark;
+  --muted: #6b7280;
+  --accent: #1a73e8;
+  --border: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+body {
+  font: 12px/1.5 system-ui, sans-serif;
+  margin: 0;
+  padding: 12px 16px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 { font-size: 14px; margin: 0; }
+h2 { font-size: 12px; margin: 16px 0 4px; }
+
+button {
+  background: var(--accent);
+  color: white;
+  border: 0;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+#summary { color: var(--muted); }
+
+.count {
+  color: var(--muted);
+  font-weight: normal;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+li {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--border);
+  font-family: ui-monospace, monospace;
+  white-space: pre;          /* keeps the heading indentation */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+li.empty { color: var(--muted); font-family: inherit; }
