@@ -41,6 +41,8 @@ function runScan() {
 function render({ title, headings, imagesMissingAlt, links }) {
   show("summary", `“${title || "Untitled page"}”`);
 
+  showWarnings(findProblems({ headings, links }));
+
   fillList("headings", headings, (h) => `${"  ".repeat(h.level - 1)}H${h.level}  ${h.text}`);
   fillList("images", imagesMissingAlt, (src) => src);
   fillList("links", links, (l) => `${l.text} → ${l.href}`);
@@ -48,6 +50,29 @@ function render({ title, headings, imagesMissingAlt, links }) {
   show("headings-count", headings.length);
   show("images-count", imagesMissingAlt.length);
   show("links-count", links.length);
+}
+
+// Each check looks at the scan results and returns a warning message, or nothing.
+function findProblems({ headings }) {
+  const problems = [];
+
+  // A page should have exactly one H1: it tells readers and search engines
+  // what the page is about.
+  const h1Count = headings.filter((h) => h.level === 1).length;
+  if (h1Count === 0) problems.push("No H1 heading: give the page one main title.");
+  if (h1Count > 1) problems.push(`${h1Count} H1 headings: a page should have only one.`);
+
+  return problems;
+}
+
+function showWarnings(problems) {
+  const list = document.getElementById("warnings");
+  list.replaceChildren();
+  for (const text of problems) {
+    const li = document.createElement("li");
+    li.textContent = `⚠ ${text}`;
+    list.append(li);
+  }
 }
 
 function fillList(id, items, toText) {
