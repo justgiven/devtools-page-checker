@@ -18,6 +18,7 @@ Open DevTools on any page, choose the **Page Checker** tab and click **Check thi
 
 - see the heading outline (H1–H6), indented by level
 - get a warning if the page has no H1 heading, or more than one
+- spot links that open a new tab without `rel="noopener"`, marked ⚠ in the list
 - find images with no `alt` attribute, a common accessibility problem
 - list every link with its text and address, with empty links marked "(no text)"
 
@@ -37,7 +38,6 @@ The panel lives inside DevTools, not inside the web page, so it can't use `docum
 ## Future improvements
 
 - Highlight an element in the page when you click its row (`inspect()` in `inspectedWindow.eval`)
-- Check for links that open in a new tab without `rel="noopener"`
 
 ## Getting started
 
