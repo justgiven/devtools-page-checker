@@ -11,7 +11,6 @@ Page Checker adds a **Page Checker** tab to Chrome DevTools. With one click, it 
 
 - **JavaScript**: the scanning logic and the DevTools APIs
 - **HTML and CSS**: the panel's layout and styling, which follows Chrome's light or dark theme
-- **Chrome Extensions (Manifest V3)**: `chrome.devtools.panels` to add the tab and `chrome.devtools.inspectedWindow` to read the page
 
 ## Features
 
