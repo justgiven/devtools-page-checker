@@ -54,3 +54,15 @@ li {
 }
 
 li.empty { color: var(--muted); font-family: inherit; }
+
+/* Warnings: amber box above the lists, hidden when there are none. */
+#warnings { border: 0; }
+#warnings li {
+  background: color-mix(in srgb, #f59e0b 15%, transparent);
+  border: 1px solid color-mix(in srgb, #f59e0b 50%, transparent);
+  border-radius: 4px;
+  margin: 4px 0;
+  padding: 4px 8px;
+  font-family: inherit;
+  white-space: normal;
+}

@@ -17,6 +17,7 @@ Page Checker adds a **Page Checker** tab to Chrome DevTools. With one click, it 
 Open DevTools on any page, choose the **Page Checker** tab and click **Check this page** to:
 
 - see the heading outline (H1–H6), indented by level
+- get a warning if the page has no H1 heading, or more than one
 - find images with no `alt` attribute, a common accessibility problem
 - list every link with its text and address, with empty links marked "(no text)"
 
@@ -35,7 +36,6 @@ The panel lives inside DevTools, not inside the web page, so it can't use `docum
 
 ## Future improvements
 
-- Flag pages with no H1, or more than one
 - Highlight an element in the page when you click its row (`inspect()` in `inspectedWindow.eval`)
 - Check for links that open in a new tab without `rel="noopener"`
 
