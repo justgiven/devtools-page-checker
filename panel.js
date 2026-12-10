@@ -19,6 +19,10 @@ function scanPage() {
   const links = [...document.links].map((a) => ({
     text: a.textContent.trim().slice(0, 80) || "(no text)",
     href: a.href,
+    // A link that opens a new tab (target="_blank") should have rel="noopener"
+    // (or "noreferrer"), so the new page can't control this one via window.opener.
+    unsafeNewTab:
+      a.target === "_blank" && !/\bno(opener|referrer)\b/i.test(a.rel),
   }));
 
   return { title: document.title, headings, imagesMissingAlt, links };
@@ -45,7 +49,7 @@ function render({ title, headings, imagesMissingAlt, links }) {
 
   fillList("headings", headings, (h) => `${"  ".repeat(h.level - 1)}H${h.level}  ${h.text}`);
   fillList("images", imagesMissingAlt, (src) => src);
-  fillList("links", links, (l) => `${l.text} → ${l.href}`);
+  fillList("links", links, (l) => `${l.unsafeNewTab ? "⚠ " : ""}${l.text} → ${l.href}`);
 
   show("headings-count", headings.length);
   show("images-count", imagesMissingAlt.length);
@@ -53,7 +57,7 @@ function render({ title, headings, imagesMissingAlt, links }) {
 }
 
 // Each check looks at the scan results and returns a warning message, or nothing.
-function findProblems({ headings }) {
+function findProblems({ headings, links }) {
   const problems = [];
 
   // A page should have exactly one H1: it tells readers and search engines
@@ -61,6 +65,11 @@ function findProblems({ headings }) {
   const h1Count = headings.filter((h) => h.level === 1).length;
   if (h1Count === 0) problems.push("No H1 heading: give the page one main title.");
   if (h1Count > 1) problems.push(`${h1Count} H1 headings: a page should have only one.`);
+
+  const unsafe = links.filter((l) => l.unsafeNewTab).length;
+  if (unsafe > 0) {
+    problems.push(`${unsafe} link(s) open a new tab without rel="noopener" (marked ⚠ below).`);
+  }
 
   return problems;
 }
